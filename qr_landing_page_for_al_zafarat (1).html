@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>الظافرات — ترحيب</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Scheherazade+New:wght@400;700&display=swap');
+    :root{
+      --bg:#070617; /* داكن فخم */
+      --accent:#d4af37; /* ذهبي */
+      --muted:#cfcfe6;
+      --card:#0f1224;
+    }
+    *{box-sizing:border-box}
+    body{font-family:'Scheherazade New', serif; background:linear-gradient(180deg,var(--bg),#0b0c1a); color:var(--muted); margin:0; padding:20px;}
+    .wrap{max-width:720px;margin:24px auto;padding:26px;border-radius:14px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));box-shadow:0 8px 40px rgba(2,2,10,0.6);}
+
+    /* animated logo */
+    .logo{
+      display:flex;align-items:center;gap:14px;justify-content:center;margin-bottom:18px;
+    }
+    .logo-box{
+      width:110px;height:110px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(135deg,#111324 0%, rgba(255,255,255,0.02) 100%);position:relative;overflow:hidden;border:1px solid rgba(212,175,55,0.06);
+    }
+    .logo-text{font-size:20px;letter-spacing:2px;color:var(--accent);font-weight:700;text-shadow:0 2px 12px rgba(212,175,55,0.06);}
+    /* shine animation */
+    .shine{position:absolute;left:-60%;top:-60%;width:220%;height:220%;transform:rotate(25deg);background:linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.45) 50%, rgba(255,255,255,0) 100%);opacity:0.0;animation:glint 4s ease-in-out infinite}
+    @keyframes glint{0%{transform:translateX(-100%) rotate(25deg);opacity:0}45%{opacity:0.9}60%{transform:translateX(100%) rotate(25deg);opacity:0.0}100%{transform:translateX(100%) rotate(25deg);opacity:0}}
+
+    /* small star particles */
+    .stars{position:absolute;inset:0;pointer-events:none}
+    .star{position:absolute;width:4px;height:4px;border-radius:50%;background:rgba(212,175,55,0.18);filter:blur(0.6px);opacity:0.9}
+
+    h1{font-size:20px;text-align:center;margin:6px 0 12px;color:var(--muted)}
+    .poem{font-size:18px;text-align:center;margin:8px 0 20px;color:var(--accent);line-height:1.6}
+    .card{background:var(--card);padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);box-shadow:inset 0 1px 0 rgba(255,255,255,0.01)}
+    .summary{font-size:15px;line-height:1.85;color:#e6e6f0}
+
+    .footer{margin-top:18px;text-align:center;color:#a9a9c3;font-size:13px}
+
+    /* responsive */
+    @media (max-width:480px){.wrap{padding:16px}.logo-box{width:92px;height:92px}.logo-text{font-size:18px}.poem{font-size:16px}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="logo" aria-hidden="true">
+      <div class="logo-box" role="img" aria-label="شعار الظافرات">
+        <div class="shine" id="shine"></div>
+        <div class="stars" id="stars"></div>
+        <div class="logo-text">الظـافـرات</div>
+      </div>
+    </div>
+
+    <h1>مرحبًا بكم في عالم الظافرات</h1>
+
+    <div class="poem">«نحـنُ الظّـوافـِرُ إنْ دعانـا المجدُ نُلبـي<br>ونَرتـقـي بالعِـلْمِ في أُفُقِ العُـلا سَحبـا»</div>
+
+    <div class="card">
+      <div class="summary">
+        <strong>تعريف موجز:</strong> نحن "الظافرات" فريق اجتمع على طلب العلم وسموّ الرسالة. نؤمن أن التميّز ليس شكلاً فقط، بل أثرًا خالدًا في النفوس. رسالتنا أن نُحيي منهاج النبوة فكرًا وتربيةً وعملًا.
+        <p></p>
+        <strong>خلاصة من المحاضرة (النقاط الرئيسة):</strong>
+        <ul>
+          <li>تعظيم الوحي وتلقيه بإيمان قبل العلم.</li>
+          <li>مراعاة مراتب الدين وتقديم الأهم.</li>
+          <li>التلقي مرتبط بالعمل: العلم يُعمل به فورًا.</li>
+          <li>تنويع الأساليب البيانية وربط العلم بالقدوة العملية.</li>
+        </ul>
+        <p>الطريق يبدأ بالإيمان، ويثمر عملاً وسمتًا وهدًى.</p>
+      </div>
+    </div>
+
+    <div class="footer">الظافرات — أثر لا يُمحى</div>
+  </div>
+
+  <script>
+    // generate a few star particles inside the logo box
+    (function(){
+      const stars = document.getElementById('stars');
+      const n = 10;
+      for(let i=0;i<n;i++){
+        const s = document.createElement('div');
+        s.className='star';
+        const top = Math.random()*86+6; // avoid edges
+        const left = Math.random()*86+6;
+        s.style.top = top+'%';
+        s.style.left = left+'%';
+        const size = Math.random()*3+2;
+        s.style.width = size+'px';
+        s.style.height = size+'px';
+        s.style.opacity = (Math.random()*0.5+0.5).toString();
+        stars.appendChild(s);
+      }
+      // quick glint on load
+      const shine = document.getElementById('shine');
+      setTimeout(()=>{shine.style.opacity='1'},220);
+    })();
+  </script>
+
+  <!--
+    HOW TO USE:
+    1) Save this file as "index.html" and upload to any simple host (GitHub Pages, Netlify Drop, or Google Drive with public link).
+    2) Take the page URL and generate a QR code that links to it (e.g. qr-code-generator.com or qrmonkey.com).
+    3) Print or display the QR in your presentation.
+
+    Notes: The page is intentionally lightweight and works offline once hosted. If you want the logo as a real GIF/video instead of CSS animation, I can provide a simple design spec and a free tool recommendation to create it.
+  -->
+</body>
+</html>
